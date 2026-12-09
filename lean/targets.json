@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120525-28C7-MakiLeastSubtractionSet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$ and every $W\\subseteq X=\\mathbb{N}_0^d$, let $\\mathcal{S}(W)$ be the family of subtraction sets whose normal-play P-position set is exactly $W$. Set $M=(W-W)^c$. Maki conjectures that if $S$ is a least element of $\\mathcal{S}(W)$ under inclusion, then $(S-M)\\cap W=\\{\\mathbf{0}\\}$.",
+          "title": "Maki’s Conjecture 4.2 on least subtraction sets",
+          "value": "This asks whether the sufficient condition in Theorem 3.1 also characterizes the least move set among games with the same P-positions. The paper uses the proposed converse to derive a reflexivity criterion in §4."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$ 和每个 $W\\subseteq X=\\mathbb{N}_0^d$，令 $\\mathcal{S}(W)$ 为常规玩法下 P 局面集合恰为 $W$ 的所有减法集合构成的族。置 $M=(W-W)^c$。Maki 猜想，若 $S$ 是 $\\mathcal{S}(W)$ 按包含关系的最小元，则 $(S-M)\\cap W=\\{\\mathbf{0}\\}$。",
+          "title": "Maki 关于最小减法集合的猜想 4.2",
+          "value": "此题追问定理 3.1 的充分条件能否刻画具有同一组 P 局面的博弈中的最小减法集合。原文第 4 节用这一逆命题推导了关于自反性的判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Takuto Maki"
+        ],
+        "locator": "arXiv:2612.03786v1, §4, Conjecture 4.2, p. 8, “If S is minimum in S(W), the following holds”.",
+        "path": "README.md",
+        "prior_credit": "Maki posed the necessary direction as Conjecture 4.2 and proved the sufficient direction in Theorem 3.1. TrureTuring refutes the conjecture with the period-five P-positions from Maki’s example after Theorem 4.3. The move set {2,3} is least, and 3−2=1 gives a nonzero member of the intersection.",
+        "revision": "2abccbc53112a9d82a50785b4ee7956159a47b07",
+        "sha256": "bec64d6728602d44a548e20c62186b983948c8734ced1926b3272410fd3b14d8"
+      },
+      "state": "preparing",
+      "target_digest": "7daefc4042bc823df3feb516d8c2b3cacdac04dfc0d911bf19b0cd8174551992"
+    }
+  }
 }
