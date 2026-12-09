@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included. The antecedent 0 < d excludes the empty product board at dimension zero, while zero coordinates are permitted.",
+      "clause": "positive-dimension-and-board",
+      "conclusion": "The final singleton equality is asserted in the same board for every admitted triple d, W and S that satisfies leastness.",
+      "definitions": "A function Fin d → ℕ gives exactly one nonnegative integer coordinate for each of the d heaps. Addition and zero are pointwise.",
+      "dependencies": "Fin and the pointwise additive structure are supplied by the frozen Mathlib imports. Section 1, p. 1 supplies the board.",
+      "hypotheses": "The domain requires positive dimension. The legality and realization requirements on S are imposed by the next antecedent.",
+      "nonvacuity": "At d = 1 the sets W = 5ℕ₀ + {0,1} and S = {2,3} satisfy realization and leastness, so the antecedents have a nonempty instance.",
+      "quantifiers": "The outer universal binder ranges over every positive natural dimension, with W and S universally quantified inside that dimension.",
+      "scope_and_credit": "Maki fixes an arbitrary positive number n of heaps in §1, p. 1. The Lean letter d ranges over that same full domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero position belongs to W because it cannot be written as w + s with a nonzero nonnegative vector s. The empty move set is admitted and realizes the whole board.",
+      "clause": "legal-moves-and-realization",
+      "conclusion": "The forward implication covers each position outside W, and the reverse implication excludes every move from one W-position to another.",
+      "definitions": "The equation x = w + s expresses a legal move to w within the board. The biconditional means W and W + S partition the board.",
+      "dependencies": "Maki’s Theorem 2.1 on p. 3 gives the biconditional. A legal nonzero move strictly decreases the sum of coordinates, as required by normal play.",
+      "hypotheses": "A subtraction set omits the zero move. The target checks the same realization predicate for S and every competing U.",
+      "nonvacuity": "For d = 1 and S = {2,3}, the translates of the two residue classes in W = 5ℕ₀ + {0,1} cover exactly classes 2, 3 and 4.",
+      "quantifiers": "The biconditional tests every board position x. Its witnesses w and s can depend on x and lie in W and S respectively.",
+      "scope_and_credit": "Maki defines normal-play subtraction games and the family 𝒮(W) in §1, p. 1, then states the equivalent realization test in §2, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-comparison U = S is included. An empty realization family cannot meet the membership antecedent. An empty S is least when W is the whole board.",
+      "clause": "least-member",
+      "conclusion": "This conjunctive mathematical antecedent is expressed by two successive implications and leads to the asserted intersection equality.",
+      "definitions": "Membership together with inclusion in every member defines a least element of the family ordered by set inclusion.",
+      "dependencies": "The comparison reuses makiRealizes for the exact family under Theorem 2.1. Set inclusion ranges over every move of S.",
+      "hypotheses": "The target assumes realization of W by S and inclusion S ⊆ U for every U that realizes W under the same zero exclusion and cover.",
+      "nonvacuity": "For W = 5ℕ₀ + {0,1}, heaps 2 and 4 force moves 2 and 3 in every realizing U, so the set {2,3} supplies actual leastness.",
+      "quantifiers": "After the membership of S is assumed, the comparison quantifies over every competing subset U on the same board.",
+      "scope_and_credit": "Conjecture 4.2, p. 8, uses minimum, and the proof of Theorem 3.1 on p. 6 explicitly compares S with an arbitrary member S₁.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If W contains any element then equal witnesses show that zero is excluded from M. When W is empty, the complement is the whole board.",
+      "clause": "complement-of-legal-differences",
+      "conclusion": "The predicate supplies precisely the set M of allowed right-hand witnesses in the subsequent difference S − M.",
+      "definitions": "The equality a = b + m exactly encodes the nonnegative vector difference a − b = m. Negating witness existence takes the complement in the board.",
+      "dependencies": "The board’s addition is cancellative in each natural coordinate. The §1 definition restricts differences to vectors of X, which is enforced by the equality.",
+      "hypotheses": "This definition uses the given W alone and is available for each positive dimension. A realizing S necessarily lies in M by the no-move-within-W direction.",
+      "nonvacuity": "On the period-five board, 2 belongs to M because adding 2 to a residue 0 or 1 lands in a residue outside W.",
+      "quantifiers": "For each board vector m, the predicate rules out all pairs a and b from the same set W witnessing a legal difference.",
+      "scope_and_credit": "The notation appears in Theorem 1.1 and in Conjecture 4.2. Its role as the greatest realizing set when the family is nonempty follows from Theorem 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty realizing S, taking m = s gives zero in the intersection. For an empty S the left side is empty, so the printed equality fails.",
+      "clause": "intersection-and-singleton",
+      "conclusion": "The right-hand singleton requires zero to be present and forbids every nonzero member of the intersection. Lean retains both inclusions.",
+      "definitions": "Intersecting with W requires w ∈ W. The equality s = w + m is the board-restricted witness for w = s − m.",
+      "dependencies": "Section 1 supplies board-restricted difference and the ambient set for the complement. The target expands these definitions directly.",
+      "hypotheses": "The equality is conditional on S realizing W and lying inside every other realizing set in the fixed positive dimension.",
+      "nonvacuity": "The nonempty least set {2,3} on the period-five board has a nonzero member 1 in the intersection, witnessed by s = 3 and m = 2.",
+      "quantifiers": "Set equality compares membership for every board vector w. The left side uses existential witnesses s in S and m in M for each w.",
+      "scope_and_credit": "The equality is the display in Maki’s Conjecture 4.2, p. 8. Maki’s example there supplies W, and TrureTuring supplies the least move set and the refuting witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The refutation uses d = 1 with two positive moves. Both zero and a nonzero vector occur in the left-hand set, which prevents singleton equality.",
+      "clause": "implication-direction",
+      "conclusion": "The frozen target asserts necessity of the singleton equality. The proof candidate targets the negation of that universal implication.",
+      "definitions": "The left antecedents express a least element of 𝒮(W). The final proposition expresses the set equality from the p. 8 display.",
+      "dependencies": "The original proposition uses Theorem 2.1 for realization and §1 for the set operations. Theorem 3.1 serves as the source for the direction being reversed.",
+      "hypotheses": "The conjectured direction assumes membership and leastness. Theorem 3.1 uses membership and the singleton equation as assumptions for its sufficient criterion.",
+      "nonvacuity": "The period-five witness satisfies both antecedents independently of the conjecture, and the equality fails at the position 1.",
+      "quantifiers": "The implication is universally closed in positive dimension and arbitrary board subsets W and S. Leastness is tested against all realizing U.",
+      "scope_and_credit": "The sentence after Theorem 3.1 on p. 5 announces the same conjecture stated on p. 8. Theorem 4.3 and Corollaries 4.5 and 4.6 are explicitly conditional consequences.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1208579d24ce6902f342cc283270627807cd34d45850983de32537f9dc8af3b9",
+  "repository": "lean4human/L4H-20261209-120525-28C7-MakiLeastSubtractionSet",
+  "reviewer_operation": "site-review-QQ-gByEk18_r3mdINCJoSU3lJV8cdO49dokY01Vji2I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The arXiv v1 PDF states the conjectured necessity after Theorem 3.1 on p. 5 and in its full form in Conjecture 4.2 on p. 8. Section 1 fixes the positive board dimension and defines moves, the set operations and the realizing family. Theorem 2.1 on p. 3 justifies replacing the normal-play P-position set with the full complement equality. The six anchored clauses cover the board, legal moves and realization, leastness, the complement M, the intersection with the exact singleton, and the direction. The p. 8 period-five example and subsequent explicitly conditional claims provide context. The p. 2 Larsson question, answered on pp. 2 and 4, concerns nonemptiness of the family and is a distinct question.",
+  "source_digest": "bec64d6728602d44a548e20c62186b983948c8734ced1926b3272410fd3b14d8",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$ and every $W\\subseteq X=\\mathbb{N}_0^d$",
+      "id": "positive-dimension-and-board",
+      "lean_fragment": "∀ (d : ℕ), 0 < d → ∀ (W S : Set (Fin d → ℕ)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subtraction set $S$ is any subset of $X\\setminus\\{\\mathbf{0}\\}$. A move $s\\in S$ sends $x$ to $y$ when $x=y+s$. A P-position is a position from which the player to move loses under optimal play. By Theorem 2.1, $P(S)=W$ exactly when $X\\setminus W=W+S$, where $W+S=\\{w+s\\mid w\\in W,\\ s\\in S\\}$.",
+      "id": "legal-moves-and-realization",
+      "lean_fragment": "def makiRealizes {d : ℕ} (W S : Set (Fin d → ℕ)) : Prop :=\n  0 ∉ S ∧ ∀ x, x ∉ W ↔ ∃ w ∈ W, ∃ s ∈ S, x = w + s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Leastness requires $S\\in\\mathcal{S}(W)$ and $S\\subseteq U$ for every $U\\in\\mathcal{S}(W)$.",
+      "id": "least-member",
+      "lean_fragment": "makiRealizes W S →\n    (∀ U : Set (Fin d → ℕ), makiRealizes W U → S ⊆ U) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $M=(W-W)^c$.",
+      "id": "complement-of-legal-differences",
+      "lean_fragment": "def makiAllowed {d : ℕ} (W : Set (Fin d → ℕ)) : Set (Fin d → ℕ) :=\n  {m | ¬ ∃ a ∈ W, ∃ b ∈ W, a = b + m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Maki conjectures that if $S$ is a least element of $\\mathcal{S}(W)$ under inclusion, then $(S-M)\\cap W=\\{\\mathbf{0}\\}$.",
+      "id": "intersection-and-singleton",
+      "lean_fragment": "{w | w ∈ W ∧ ∃ s ∈ S, ∃ m ∈ makiAllowed W, s = w + m} = {0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorem 3.1 in §3, pp. 5–6, proves the sufficient direction.",
+      "id": "implication-direction",
+      "lean_fragment": "makiRealizes W S →\n    (∀ U : Set (Fin d → ℕ), makiRealizes W U → S ⊆ U) →\n    {w | w ∈ W ∧ ∃ s ∈ S, ∃ m ∈ makiAllowed W, s = w + m} = {0}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2abccbc53112a9d82a50785b4ee7956159a47b07",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the converse on every positive-dimensional board, with realization expressed by the full pointwise form of Theorem 2.1.",
+      "credit": "Takuto Maki proposes the necessary direction in Conjecture 4.2 and proves the sufficient direction in Theorem 3.1. Maki uses the period-five P-position set in the example after Theorem 4.3. TrureTuring uses the same set with least move set {2,3} to refute the conjecture.",
+      "motivation": "Maki asks whether the sufficient criterion in Theorem 3.1 is also necessary for a least move set among games with a prescribed P-position set.",
+      "statement": "For every positive integer $d$ and every $W\\subseteq X=\\mathbb{N}_0^d$, let $\\mathcal{S}(W)$ be the family of subtraction sets whose normal-play P-position set is exactly $W$. Set $M=(W-W)^c$. Maki conjectures that if $S$ is a least element of $\\mathcal{S}(W)$ under inclusion, then $(S-M)\\cap W=\\{\\mathbf{0}\\}$.",
+      "title": "Maki’s Conjecture 4.2 on least subtraction sets"
+    },
+    "zh": {
+      "contribution": "冻结命题在每个正整数维棋盘上陈述该逆命题，并使用定理 2.1 的逐点等价条件表达 P 局面集合恰为 W。",
+      "credit": "Takuto Maki 在猜想 4.2 提出必要方向，在定理 3.1 证明充分方向。Maki 在定理 4.3 后的例子中使用周期五的 P 局面集合。TrureTuring 给出同一集合的最小减法集 {2,3} 及否证。",
+      "motivation": "给定常规玩法的 P 局面集合，Maki 追问定理 3.1 的充分条件是否也是减法集合按包含关系为最小元的必要条件。",
+      "statement": "对每个正整数 $d$ 和每个 $W\\subseteq X=\\mathbb{N}_0^d$，令 $\\mathcal{S}(W)$ 为常规玩法下 P 局面集合恰为 $W$ 的所有减法集合构成的族。置 $M=(W-W)^c$。Maki 猜想，若 $S$ 是 $\\mathcal{S}(W)$ 按包含关系的最小元，则 $(S-M)\\cap W=\\{\\mathbf{0}\\}$。",
+      "title": "Maki 关于最小减法集合的猜想 4.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120525-28C7-MakiLeastSubtractionSet",
+  "review_scope": {
+    "boundary_cases": "The source includes one heap, zero coordinates, and the zero position. Zero is excluded from the move set. The formal statement retains the case of an empty move set. The period-five counterexample uses a nonempty least move set.",
+    "correspondence": {
+      "conclusion": "The intersection of W with the board-restricted difference S − M is exactly the singleton consisting of the zero vector.",
+      "correspondence": "Theorem 2.1 identifies P(S) = W with Wᶜ = W + S. Expanding the legal difference, complement, leastness and set equality gives the frozen Lean proposition.",
+      "definitions": "The board is the set of nonnegative integer vectors. A nonzero move s takes x to w when x = w + s. M is the complement in the board of the legal differences of W.",
+      "hypotheses": "The dimension is a positive integer. The set S realizes W and is contained in every other realizing subtraction set.",
+      "reviewer": "site-review-QQ-gByEk18_r3mdINCJoSU3lJV8cdO49dokY01Vji2I",
+      "scope": "The registered statement is the necessity implication in Conjecture 4.2. Larsson’s nonemptiness question is answered separately by Theorems 1.2 and 2.4. Section 4 explicitly conditions Theorem 4.3 and Corollaries 4.5 and 4.6 on the conjecture.",
+      "source_statement": "Takuto Maki, arXiv:2612.03786v1, §4, Conjecture 4.2, printed and PDF p. 8. The sentence after Theorem 3.1 on p. 5 announces the same converse."
+    },
+    "dependencies": "Section 1 and Theorem 2.1 supply the definitions and realization equivalence. The target uses Mathlib’s pointwise addition, finite index type and basic set definitions. The frozen proposition has no dependency on the TrureTuring refutation.",
+    "domains": "The dimension is a positive natural number. Positions and moves are functions from Fin d to ℕ, and W, S and all competitors range over arbitrary subsets of that board.",
+    "nonvacuity": "At d = 1 the residues 0 and 1 modulo five give a P-position set with least move set {2,3}. Moves 2 and 3 are forced at heaps 2 and 4 respectively.",
+    "preparer": "site-publication-2abccbc53112a9d82a50785b4ee7956159a47b07",
+    "reviewer": "site-review-QQ-gByEk18_r3mdINCJoSU3lJV8cdO49dokY01Vji2I",
+    "source_sha256": "bec64d6728602d44a548e20c62186b983948c8734ced1926b3272410fd3b14d8",
+    "target_digest": "7daefc4042bc823df3feb516d8c2b3cacdac04dfc0d911bf19b0cd8174551992"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Takuto Maki"
+    ],
+    "locator": "arXiv:2612.03786v1, §4, Conjecture 4.2, p. 8, “If S is minimum in S(W), the following holds”.",
+    "path": "README.md",
+    "prior_credit": "Maki posed the necessary direction as Conjecture 4.2 and proved the sufficient direction in Theorem 3.1. TrureTuring refutes the conjecture with the period-five P-positions from Maki’s example after Theorem 4.3. The move set {2,3} is least, and 3−2=1 gives a nonzero member of the intersection.",
+    "revision": "2abccbc53112a9d82a50785b4ee7956159a47b07",
+    "sha256": "bec64d6728602d44a548e20c62186b983948c8734ced1926b3272410fd3b14d8"
+  },
+  "source_digest": "bec64d6728602d44a548e20c62186b983948c8734ced1926b3272410fd3b14d8",
+  "sources": {
+    "README.md": {
+      "sha256": "bec64d6728602d44a548e20c62186b983948c8734ced1926b3272410fd3b14d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pi.Basic\nimport Mathlib.Data.Set.Basic\nimport Mathlib.Data.Fin.Basic\n\n/-- The complement of the legal differences of two P-positions. -/\ndef makiAllowed {d : ℕ} (W : Set (Fin d → ℕ)) : Set (Fin d → ℕ) :=\n  {m | ¬ ∃ a ∈ W, ∃ b ∈ W, a = b + m}\n\n/-- Membership in Maki's family of subtraction sets, by Theorem 2.1. -/\ndef makiRealizes {d : ℕ} (W S : Set (Fin d → ℕ)) : Prop :=\n  0 ∉ S ∧ ∀ x, x ∉ W ↔ ∃ w ∈ W, ∃ s ∈ S, x = w + s\n\n/-- Maki's Conjecture 4.2 for arbitrary positive dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d → ∀ (W S : Set (Fin d → ℕ)),\n    makiRealizes W S →\n    (∀ U : Set (Fin d → ℕ), makiRealizes W U → S ⊆ U) →\n    {w | w ∈ W ∧ ∃ s ∈ S, ∃ m ∈ makiAllowed W, s = w + m} = {0}\n",
+    "state": "preparing",
+    "target_digest": "7daefc4042bc823df3feb516d8c2b3cacdac04dfc0d911bf19b0cd8174551992"
+  },
+  "target_id": "proposition"
+}
