@@ -24,6 +24,30 @@
           "value": "此题追问定理 3.1 的充分条件能否刻画具有同一组 P 局面的博弈中的最小减法集合。原文第 4 节用这一逆命题推导了关于自反性的判据。"
         }
       },
+      "review": {
+        "boundary_cases": "The source includes one heap, zero coordinates, and the zero position. Zero is excluded from the move set. The formal statement retains the case of an empty move set. The period-five counterexample uses a nonempty least move set.",
+        "correspondence": {
+          "conclusion": "The intersection of W with the board-restricted difference S − M is exactly the singleton consisting of the zero vector.",
+          "correspondence": "Theorem 2.1 identifies P(S) = W with Wᶜ = W + S. Expanding the legal difference, complement, leastness and set equality gives the frozen Lean proposition.",
+          "definitions": "The board is the set of nonnegative integer vectors. A nonzero move s takes x to w when x = w + s. M is the complement in the board of the legal differences of W.",
+          "hypotheses": "The dimension is a positive integer. The set S realizes W and is contained in every other realizing subtraction set.",
+          "reviewer": "site-review-QQ-gByEk18_r3mdINCJoSU3lJV8cdO49dokY01Vji2I",
+          "scope": "The registered statement is the necessity implication in Conjecture 4.2. Larsson’s nonemptiness question is answered separately by Theorems 1.2 and 2.4. Section 4 explicitly conditions Theorem 4.3 and Corollaries 4.5 and 4.6 on the conjecture.",
+          "source_statement": "Takuto Maki, arXiv:2612.03786v1, §4, Conjecture 4.2, printed and PDF p. 8. The sentence after Theorem 3.1 on p. 5 announces the same converse."
+        },
+        "dependencies": "Section 1 and Theorem 2.1 supply the definitions and realization equivalence. The target uses Mathlib’s pointwise addition, finite index type and basic set definitions. The frozen proposition has no dependency on the TrureTuring refutation.",
+        "domains": "The dimension is a positive natural number. Positions and moves are functions from Fin d to ℕ, and W, S and all competitors range over arbitrary subsets of that board.",
+        "evidence": {
+          "audit_sha256": "26dd03c33ab080002eb1c27b4c065f56a974ee404cd91638470973406cc25d91",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1208579d24ce6902f342cc283270627807cd34d45850983de32537f9dc8af3b9"
+        },
+        "nonvacuity": "At d = 1 the residues 0 and 1 modulo five give a P-position set with least move set {2,3}. Moves 2 and 3 are forced at heaps 2 and 4 respectively.",
+        "preparer": "site-publication-2abccbc53112a9d82a50785b4ee7956159a47b07",
+        "reviewer": "site-review-QQ-gByEk18_r3mdINCJoSU3lJV8cdO49dokY01Vji2I",
+        "source_sha256": "bec64d6728602d44a548e20c62186b983948c8734ced1926b3272410fd3b14d8",
+        "target_digest": "7daefc4042bc823df3feb516d8c2b3cacdac04dfc0d911bf19b0cd8174551992"
+      },
       "source": {
         "authors": [
           "Takuto Maki"
@@ -34,7 +58,7 @@
         "revision": "2abccbc53112a9d82a50785b4ee7956159a47b07",
         "sha256": "bec64d6728602d44a548e20c62186b983948c8734ced1926b3272410fd3b14d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7daefc4042bc823df3feb516d8c2b3cacdac04dfc0d911bf19b0cd8174551992"
     }
   }
